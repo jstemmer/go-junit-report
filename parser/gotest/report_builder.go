@@ -216,6 +216,9 @@ func (b *reportBuilder) CreatePackage(packageName, newPackageName, result string
 			} else if b.subtestMode == ExcludeParents {
 				pb.output.Merge(id, globalID)
 				continue
+			} else if t.Result == gtr.Unknown && result == "ok" && strings.HasPrefix(t.Name, "Benchmark") {
+				// Successful grouping benchmarks have no result of their own.
+				t.Result = gtr.Pass
 			}
 		}
 		t.Output = pb.output.Get(id)

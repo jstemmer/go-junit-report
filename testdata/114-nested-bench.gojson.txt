@@ -1,0 +1,21 @@
+{"Action":"output","Package":"example.org/benchpass","Output":"=== RUN   BenchmarkTree\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkTree\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"=== RUN   BenchmarkTree/size=1\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkTree/size=1\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkTree/size=1-9  \t      20\t        19.05 ns/op\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"=== RUN   BenchmarkTree/size=2\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkTree/size=2\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkTree/size=2-9  \t      20\t        19.55 ns/op\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"=== RUN   BenchmarkStandalone\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkStandalone\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"BenchmarkStandalone-9   \t      20\t        38.05 ns/op\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"PASS\n"}
+{"Action":"output","Package":"example.org/benchpass","Output":"ok  \texample.org/benchpass\t0.069s\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"=== RUN   BenchmarkNestedFailure\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"BenchmarkNestedFailure\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"=== RUN   BenchmarkNestedFailure/child\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"BenchmarkNestedFailure/child\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"--- FAIL: BenchmarkNestedFailure/child\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"--- FAIL: BenchmarkNestedFailure\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"FAIL\n"}
+{"Action":"output","Package":"example.org/benchfail","Output":"FAIL\texample.org/benchfail\t0.052s\n"}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6" failures="2">
+	<testsuite name="example.org/benchpass" tests="4" failures="0" errors="0" id="0" hostname="hostname" time="0.069" timestamp="2022-01-01T00:00:00Z">
+		<properties>
+			<property name="go.version" value="1.0"></property>
+		</properties>
+		<testcase name="BenchmarkTree" classname="example.org/benchpass" time="0.000"></testcase>
+		<testcase name="BenchmarkTree/size=1" classname="example.org/benchpass" time="0.000"></testcase>
+		<testcase name="BenchmarkTree/size=2" classname="example.org/benchpass" time="0.000"></testcase>
+		<testcase name="BenchmarkStandalone" classname="example.org/benchpass" time="0.000"></testcase>
+	</testsuite>
+	<testsuite name="example.org/benchfail" tests="2" failures="2" errors="0" id="1" hostname="hostname" time="0.052" timestamp="2022-01-01T00:00:00Z">
+		<properties>
+			<property name="go.version" value="1.0"></property>
+		</properties>
+		<testcase name="BenchmarkNestedFailure" classname="example.org/benchfail" time="0.000">
+			<failure message="Failed"></failure>
+		</testcase>
+		<testcase name="BenchmarkNestedFailure/child" classname="example.org/benchfail" time="0.000">
+			<failure message="Failed"></failure>
+		</testcase>
+	</testsuite>
+</testsuites>
