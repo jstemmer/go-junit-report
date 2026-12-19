@@ -225,3 +225,34 @@ func TestParseLine(t *testing.T) {
 		})
 	}
 }
+
+func TestJSONParallelOutput(t *testing.T) {
+	// go test -json can switch between parallel tests without a new CONT line.
+	const input = `{"Action":"output","Package":"p","Test":"TestA","Output":"=== RUN   TestA\n"}
+{"Action":"output","Package":"p","Test":"TestA","Output":"=== PAUSE TestA\n"}
+{"Action":"output","Package":"p","Test":"TestB","Output":"=== RUN   TestB\n"}
+{"Action":"output","Package":"p","Test":"TestB","Output":"=== PAUSE TestB\n"}
+{"Action":"output","Package":"p","Test":"TestA","Output":"=== CONT  TestA\n"}
+{"Action":"output","Package":"p","Test":"TestB","Output":"=== CONT  TestB\n"}
+{"Action":"output","Package":"p","Test":"TestA","Output":"first\n"}
+{"Action":"output","Package":"p","Test":"TestB","Output":"other\n"}
+{"Action":"output","Package":"p","Test":"TestB","Output":"--- PASS: TestB (0.00s)\n"}
+{"Action":"output","Package":"p","Test":"TestA","Output":"last\n"}
+{"Action":"output","Package":"p","Test":"TestA","Output":"--- PASS: TestA (0.00s)\n"}
+{"Action":"output","Package":"p","Output":"suite\n"}
+{"Action":"output","Package":"p","Output":"ok  \tp\t0.010s\n"}
+`
+	report, err := NewJSONParser().Parse(strings.NewReader(input))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(report.Packages) != 1 || len(report.Packages[0].Tests) != 2 {
+		t.Fatalf("expected two tests in one package, got %+v", report)
+	}
+	pkg := report.Packages[0]
+	got := [][]string{pkg.Tests[0].Output, pkg.Tests[1].Output, pkg.Output}
+	want := [][]string{{"first", "last"}, {"other"}, {"suite"}}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("output for TestA, TestB and package (-want +got):\n%s", diff)
+	}
+}

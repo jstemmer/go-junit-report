@@ -79,7 +79,7 @@ func TestJSONEventReader(t *testing.T) {
 		metadata *Metadata
 	}{
 		{"some other output", nil},
-		{"=== RUN   TestOK", &Metadata{Package: "package/name/ok"}},
+		{"=== RUN   TestOK", &Metadata{Package: "package/name/ok", Test: "TestOK"}},
 	}
 
 	r := NewJSONEventReader(strings.NewReader(input))
