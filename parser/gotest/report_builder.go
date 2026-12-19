@@ -92,7 +92,7 @@ func (b *reportBuilder) ProcessEvent(ev Event) {
 		b.CreateBuildError(ev.Name)
 	case "output":
 		if ev.Package != "" {
-			b.getPackageBuilder(ev.Package).Output(ev.Data)
+			b.getPackageBuilder(ev.Package).Output(ev.Name, ev.Data)
 		} else {
 			b.output.Append(ev.Data)
 		}
@@ -343,6 +343,7 @@ type packageBuilder struct {
 	output     *collector.Output
 
 	tests     map[int]gtr.Test
+	latestID  map[string]int   // most recent test id for each name
 	parentIDs map[int]struct{} // set of test id's that contain subtests
 	coverage  float64          // coverage percentage
 }
@@ -355,6 +356,7 @@ func newPackageBuilder(generateID func() int, output *collector.Output) *package
 		generateID: generateID,
 		output:     output,
 		tests:      make(map[int]gtr.Test),
+		latestID:   make(map[string]int),
 		parentIDs:  make(map[int]struct{}),
 	}
 }
@@ -374,6 +376,7 @@ func (b *packageBuilder) CreateTest(name string) int {
 	id := b.generateID()
 	b.output.SetActiveID(id)
 	b.tests[id] = gtr.NewTest(id, name)
+	b.latestID[name] = id
 	return id
 }
 
@@ -442,21 +445,23 @@ func (b *packageBuilder) Coverage(pct float64, packages []string) {
 	b.coverage = pct
 }
 
-// Output appends data to the output of this package.
-func (b *packageBuilder) Output(data string) {
+// Output prefers an explicit test name from go test -json. Parallel tests
+// can interleave output without changing the active test.
+func (b *packageBuilder) Output(name, data string) {
+	if name != "" {
+		if id, ok := b.findTest(name); ok && b.tests[id].Result == gtr.Unknown {
+			b.output.AppendToID(id, data)
+			return
+		}
+	}
 	b.output.Append(data)
 }
 
 // findTest returns the id of the most recently created test with the given
 // name if it exists.
 func (b *packageBuilder) findTest(name string) (int, bool) {
-	var maxid int
-	for id, test := range b.tests {
-		if maxid < id && test.Name == name {
-			maxid = id
-		}
-	}
-	return maxid, maxid > 0
+	id, ok := b.latestID[name]
+	return id, ok
 }
 
 // findTestParentID searches the existing tests in this package for a parent of

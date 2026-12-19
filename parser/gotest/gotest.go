@@ -170,8 +170,13 @@ func (p *Parser) parse(r reader.LineReader) (gtr.Report, error) {
 
 		for _, ev := range evs {
 			ev.applyMetadata(metadata)
-			rb.ProcessEvent(ev)
 			p.events = append(p.events, ev)
+
+			// Use the JSON test name for routing output without changing Events().
+			if ev.Type == "output" && metadata != nil {
+				ev.Name = metadata.Test
+			}
+			rb.ProcessEvent(ev)
 		}
 	}
 	return rb.Build(), nil
